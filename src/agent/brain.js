@@ -15,7 +15,9 @@ class Brain {
   constructor(agent, llmCfg, bus, opts = {}) {
     this.agent = agent
     this.bus = bus
-    this.llm = new DeepSeekClient({
+    this.llm = llmCfg.provider === 'jepa'
+      ? new (require('../llm/jepa_client').JepaClient)(agent, llmCfg, bus)
+      : new DeepSeekClient({
       apiKey: llmCfg.apiKey || (llmCfg.apiKeyEnv ? process.env[llmCfg.apiKeyEnv] : '') || '',
       model: llmCfg.model,
       baseUrl: llmCfg.baseUrl,
@@ -120,18 +122,22 @@ class Brain {
     if (this.task && this.budgetReason()) throw new Error('Task budget exhausted')
     if (this.task && ['completed', 'cancelled', 'failed', 'budget_exhausted'].includes(this.task.status)) throw new Error('Task has ended')
     const task = this.task, revision = task?.revision, generation = this.generation
-    const state = await this.gatherState(signal)
+    const local = typeof this.llm.issued === 'function' ? {goal:[this.goal,...task?.messages ?? []].join('\n'),
+      taskId:task?.id ?? null,revision,remaining:Math.min(180,Math.max(0,((task?.deadlineAt ?? Date.now()+180000)-Date.now())/1000))} : null
+    const state = local?.goal ?? await this.gatherState(signal)
     const windowContext=require('./window_context'),requestedWindow=windowContext.capture(this.agent.bot)
     const observedWindow=this.windowObservation
     signal.throwIfAborted()
     if (task !== this.task || revision !== task?.revision || generation !== this.generation) throw new Error('Decision context changed')
-    const handle = this.planner.request([
-      { role: 'system', content: this.buildSystem() }, { role: 'user', content: state },
-    ], { signal, trigger, taskId: task?.id ?? null, revision, step: task ? task.calls + 1 : null })
+    this.refreshCatalog()
+    const messages = [{role:'user',content:state}]
+    if(!local) messages.unshift({role:'system',content:this.buildSystem()})
+    const handle = this.planner.request(messages,
+      { signal, trigger, local, taskId: task?.id ?? null, revision, step: task ? task.calls + 1 : null })
     if (task) task.calls++
     const result = handle.result.then(proposal => {
       const decision = Object.freeze(proposal)
-      this.decisions.set(decision, { task, revision, generation, signal, requestedWindow, observedWindow, consumed: false })
+      this.decisions.set(decision, { task, revision, generation, signal, requestedWindow, observedWindow, local:local && this.llm.issued(decision.command), consumed: false })
       if (task && !decision.command) task.metrics.invalidReplies++
       return decision
     }).finally(() => {
@@ -154,9 +160,11 @@ class Brain {
     if (!issued || issued.consumed) throw new Error('Unknown or already submitted decision')
     if (issued.signal.aborted || issued.generation !== this.generation || issued.task !== this.task
       || issued.revision !== this.task?.revision || !this.agent.isOnline()) throw new Error('Decision is stale')
-    const checkWindow=()=>require('./window_context').guard(this.agent.bot,decision.command,issued.requestedWindow,issued.observedWindow)
+    const rejected={ok:false,errorCode:'JEPA_STALE_ACTION',error:'JEPA action preconditions changed'}
+    const checkWindow=()=>issued.local && !issued.local.check() ? rejected :
+      require('./window_context').guard(this.agent.bot,decision.command,issued.requestedWindow,issued.observedWindow)
     const stale=decision.command&&checkWindow()
-    if(stale){issued.consumed=true;return {callId:null,result:Promise.resolve(stale)}}
+    if(stale){issued.consumed=true;issued.local?.settle(stale);return {callId:null,result:Promise.resolve(stale)}}
     this.refreshCatalog()
     if (!decision.command || !this.pickCommand(decision.command)) throw new Error('Decision command is not currently available')
     issued.consumed = true
@@ -179,6 +187,7 @@ class Brain {
       : { callId: null, result: this.agent.executeCommand(decision.command, execution) }
     const result = handle.result.then(value => {
       outcome=value
+      issued.local?.settle(value)
       if (!this.agent.timeline) this.timeline.recordCommand(decision.command,value,handle.callId)
       if(/^window$/i.test(decision.command)&&value?.ok&&this.agent.bot?.currentWindow===issued.requestedWindow.window)
         this.windowObservation=issued.requestedWindow
@@ -234,6 +243,11 @@ class Brain {
       if (!this.active(generation, signal)) return
       const outcome=require('./command_feedback').formatCommandResult(res)
       console.log(`[brain](${this.agent.name}) ${cmd} -> ${String(outcome).slice(0, 100)}`)
+      const disposition=res.ok && this.decisions.get(decision)?.local?.disposition()
+      if(task && disposition){
+        if(disposition==='completed') task.completionVerification='client_inventory_verified'
+        this.halt(disposition,'jepa_terminal')
+      }
       return { ok: res.ok !== false, command: cmd, result: res }
     } catch (e) {
       if (!this.active(generation, signal)) return
@@ -270,7 +284,7 @@ class Brain {
       return { ok: false, errorCode: 'INVALID_TASK', error: 'Expected a nonempty task up to 4000 characters and mode once or continuous' }
     }
     if (!this.agent.isOnline()) return { ok: false, errorCode: 'AGENT_OFFLINE', error: 'Agent is offline' }
-    if (!this.llm.apiKey) return { ok: false, errorCode: 'MISSING_API_KEY', error: 'LLM disabled: missing API key' }
+    if (!(this.llm.available ?? this.llm.apiKey)) return { ok: false, errorCode: 'MISSING_API_KEY', error: 'LLM disabled: missing API key' }
     if (taskId !== undefined && taskId !== this.task?.id) return { ok: false, errorCode: 'TASK_CHANGED', error: 'Task identity changed; refresh its status' }
     if (operation === 'append' && this.task) {
       if (limits !== undefined) return { ok: false, errorCode: 'INVALID_TASK', error: 'Follow-ups cannot reset task budgets' }
@@ -311,7 +325,7 @@ class Brain {
     if (!['once', 'continuous'].includes(mode)) return { ok: false, errorCode: 'INVALID_TASK', error: 'Expected once or continuous' }
     if (this.running || this.inFlight || this.planner.pending) return { ok: false, errorCode: 'BRAIN_BUSY', error: 'Planner is busy or an old operation is still settling' }
     if (!this.agent.isOnline()) return { ok: false, errorCode: 'AGENT_OFFLINE', error: 'Agent is offline' }
-    if (!this.llm.apiKey) return { ok: false, errorCode: 'MISSING_API_KEY', error: 'LLM disabled: missing API key' }
+    if (!(this.llm.available ?? this.llm.apiKey)) return { ok: false, errorCode: 'MISSING_API_KEY', error: 'LLM disabled: missing API key' }
     const exhausted = this.budgetReason()
     if (exhausted) { this.halt('budget_exhausted', exhausted); return { ok: false, errorCode: 'TASK_ENDED', error: 'Task budget exhausted', task: this.getTaskStatus() } }
     this.task.status = 'running'
@@ -349,7 +363,7 @@ class Brain {
 
   start() {
     if (this.running) return true
-    if (!this.llm.apiKey) { this.lastError = 'LLM disabled: missing API key'; return false }
+    if (!(this.llm.available ?? this.llm.apiKey)) { this.lastError = 'LLM disabled: missing API key'; return false }
     if (this.inFlight || this.planner.pending) { this.lastError = 'Planner is still settling'; return false }
     this.task = createTask(this.goal, { ...this.taskDefaults })
     // Config-enabled brains may start while the Minecraft connection is spawning.
@@ -423,7 +437,7 @@ class Brain {
     }
   }
 
-  stop() { this.halt('cancelled', 'stop_requested') }
+  stop() { this.halt('cancelled', 'stop_requested'); this.llm.close?.() }
 }
 
 module.exports = { Brain }

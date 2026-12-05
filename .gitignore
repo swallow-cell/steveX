@@ -69,3 +69,9 @@ benchmarks/pillagerbench/work/
 # Python
 __pycache__/
 *.py[cod]
+
+# Local JEPA runtime dependencies and cache
+/jepa-runtime/python/
+/jepa-runtime/encoder/
+/jepa-runtime/cache/
+/.jepa-backup/

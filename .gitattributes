@@ -8,3 +8,7 @@ src/data/block-outlines-1.19.4.json -text
 
 # git format-patch output applied with git apply: keep bytes exact (no CRLF conversion on checkout).
 benchmarks/pillagerbench/patches/** -text
+
+# Keep frozen JEPA artifacts byte-for-byte for SHA-256 verification
+/jepa-runtime/models/*.pt binary
+/jepa-runtime/models/*.json -text whitespace=cr-at-eol

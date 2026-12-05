@@ -12,10 +12,10 @@ class CommandPlanner {
     this.pending = null
   }
 
-  request(messages, { signal, taskId = null, revision = null, step = null, trigger = 'explicit_request' } = {}) {
+  request(messages, { signal, taskId = null, revision = null, step = null, trigger = 'explicit_request', local } = {}) {
     if (this.pending) throw new Error('Planner request is still settling')
     signal?.throwIfAborted()
-    if (!this.llm.apiKey) throw new Error('LLM disabled: missing API key')
+    if (!(this.llm.available ?? this.llm.apiKey)) throw new Error('LLM disabled: missing API key')
     const controller = new AbortController()
     const trace = { ...this.identity, requestId: randomUUID(), contextId: randomUUID(),
       model: this.llm.model, taskId, revision, step, trigger }
@@ -42,7 +42,7 @@ class CommandPlanner {
       emit('input', { input: context.at(-1)?.content || '', prompt: context.at(-1)?.content || '', messages: context })
       // One provider session per task; untasked decisions share the agent connection's session.
       const sessionId = taskId || this.identity.sessionId || null
-      const output = await this.llm.chat(context, { signal: controller.signal, sessionId, onUsage: value => { usage = modelUsage(value) } })
+      const output = await this.llm.chat(context, { signal: controller.signal, sessionId, local, onUsage: value => { usage = modelUsage(value) } })
       controller.signal.throwIfAborted()
       const command = this.pickCommand(output)
       record.status = command ? 'proposed' : 'invalid'
