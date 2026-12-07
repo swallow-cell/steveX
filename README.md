@@ -33,6 +33,31 @@ npm start
 
 ---
 
+## JEPA Multitask v2
+
+从 [Pilot v2 Release](https://github.com/swallow-cell/steveX/releases/tag/jepa-multitask-pilot-v2) 下载 [SteveX 适配器 ZIP](https://github.com/swallow-cell/steveX/releases/download/jepa-multitask-pilot-v2/steveX-JEPA-v2-team-adapters.zip)，解压覆盖到 SteveX 仓库根目录。运行环境需要 Minecraft Java 1.21.11、Node.js 22.18 或更新版本，以及安装了 CPU 版 PyTorch 的 Python。可通过 `STEVEX_JEPA_PYTHON` 指定 Python 路径。
+
+按需把权重放到 `jepa-runtime/models/`：
+
+| 文件 | 用途 | 获取方式 |
+| --- | --- | --- |
+| `multitask-shared-v2.pt` | 合成和蓝图放置候选排序 | [Release 下载](https://github.com/swallow-cell/steveX/releases/download/jepa-multitask-pilot-v2/multitask-shared-v2.pt) |
+| `multitask-coverage-v2.pt` | 熔炼、逃脱、双机交接和长任务的候选与阶段决策 | 单独分发，扩域和团队模式需要此文件 |
+
+基础 v2 只需第一份权重。修改示例配置中的 Minecraft 地址、端口和用户名，然后在 PowerShell 中启动：
+
+```powershell
+$env:STEVEX_CONFIG = 'configs/examples/jepa-multitask-v2.json'
+npm start
+```
+
+- **扩域模式**：将配置路径改为 `configs/examples/jepa-multitask-v2-coverage.json`，使用两份权重和统一候选池。
+- **团队模式**：使用 `configs/examples/jepa-team-coordinator.json` 并设置 `DEEPSEEK_API_KEY`。DeepSeek 负责分工和重规划，各机器人独立用 JEPA 验证并执行任务。通过 `POST /api/team/tasks` 提交任务。
+
+示例指令、候选池模式和团队任务 API 见适配器 ZIP 内的 `jepa-runtime/MULTITASK-V2.md`。
+
+---
+
 ## 功能特性
 
 ### 命令系统（79 个命令）
