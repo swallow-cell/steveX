@@ -59,11 +59,13 @@ const online = name => waitFor(`${name} online`, async () => {
   return r.data?.ok ? { done: true, pos: r.data.output } : r
 }, 90000)
 
-function agentConfig(name, mcHost, mcPort, version) {
+function agentConfig(name, mcHost, mcPort, version, outDir) {
+  const jepa = process.env.STEVEX_PILLAGER_PROVIDER === 'jepa'
   return {
     name,
     minecraft: { host: mcHost, port: mcPort, username: name, auth: 'offline', version },
-    llm: { provider: 'OpenCode Go', apiKeyEnv: API_KEY_ENV, model: config.llm.model, baseUrl: config.llm.chatCompletionsUrl,
+    llm: jepa ? {provider:'jepa', backend:'multitask-v2-coverage', coverageMode:'pool',
+      candidateBudget:16, decisionLog:path.join(outDir, `jepa-${name}.jsonl`)} : { provider: 'OpenCode Go', apiKeyEnv: API_KEY_ENV, model: config.llm.model, baseUrl: config.llm.chatCompletionsUrl,
       sessionHeader: config.llm.sessionHeader, headers: { 'User-Agent': config.llm.userAgent }, timeoutMs: config.stevex.llmTimeoutMs },
     // Assisted `drop ... to <player>` is on, following upstream's default (dc196036); stated explicitly so a
     // future upstream default flip cannot silently change the arm.
@@ -77,13 +79,14 @@ const ops = {
     fs.mkdirSync(outDir, { recursive: true })
     const configFile = path.join(outDir, 'stevex-config.json') // no secrets: the key is passed by environment
     fs.writeFileSync(configFile, JSON.stringify({
-      agents: names.map(name => agentConfig(name, mcHost, mcPort, version)),
+      agents: names.map(name => agentConfig(name, mcHost, mcPort, version, outDir)),
       renderer: { enabled: false }, worldMap: { enabled: false }, web: { host: '127.0.0.1', port: webPort },
     }, null, 2))
     const logFd = fs.openSync(path.join(outDir, 'stevex.log'), 'a')
     child = spawn(process.execPath, [ENTRY], {
       cwd: outDir, stdio: ['ignore', logFd, logFd, 'ipc'],
-      env: { ...process.env, [API_KEY_ENV]: apiKey(config), STEVEX_CONFIG: configFile, STEVEX_ROOT: config.stevex.root,
+      env: { ...process.env, ...(process.env.STEVEX_PILLAGER_PROVIDER === 'jepa' ? {} : {[API_KEY_ENV]: apiKey(config)}),
+        STEVEX_CONFIG: configFile, STEVEX_ROOT: process.env.STEVEX_PILLAGER_ROOT || config.stevex.root,
         STEVEX_BENCH_OUT: outDir, STEVEX_BENCH_LLM_URL: config.llm.chatCompletionsUrl, STEVEX_BENCH_SESSION_HEADER: config.llm.sessionHeader },
     })
     exited = new Promise(resolve => child.on('exit', code => resolve(code)))

@@ -1,0 +1,831 @@
+{
+  "checkpointSha256": "f742e880932eb6f6718b8d2d9c38c9187dc5c38f960359a404b033bb39d34d9c",
+  "validationSha256": "8394552717f0a153918fe93a6325f6b23ec6bb489df08fa17a6fcc9bb23fcdc1",
+  "selected": {
+    "named": 6.0,
+    "ingredient": 6.0,
+    "unresolvedCraft": 4.0,
+    "absentNamedItem": 3.0,
+    "recall@1": 0.7732558139534884,
+    "recall@4": 0.9534883720930233,
+    "recall@8": 0.9709302325581395,
+    "termination": {
+      "continuationRows": 250,
+      "prematureDoneAt1": 2,
+      "doneRows": 88,
+      "correctDoneAt1": 62
+    },
+    "bySkill": {
+      "recipes": {
+        "samples": 128,
+        "hit4": 121
+      },
+      "craft": {
+        "samples": 122,
+        "hit4": 116
+      },
+      "DONE": {
+        "samples": 88,
+        "hit4": 86
+      },
+      "BLOCKED": {
+        "samples": 6,
+        "hit4": 5
+      }
+    }
+  },
+  "trials": [
+    {
+      "named": 0.0,
+      "ingredient": 0.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6191860465116279,
+      "recall@4": 0.8488372093023255,
+      "recall@8": 0.8924418604651163,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 86
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 0.0,
+      "ingredient": 2.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6337209302325582,
+      "recall@4": 0.877906976744186,
+      "recall@8": 0.9069767441860465,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 96
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 0.0,
+      "ingredient": 4.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6395348837209303,
+      "recall@4": 0.8837209302325582,
+      "recall@8": 0.9127906976744186,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 97
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 0.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6395348837209303,
+      "recall@4": 0.8895348837209303,
+      "recall@8": 0.9127906976744186,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 99
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 2.0,
+      "ingredient": 0.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6540697674418605,
+      "recall@4": 0.8808139534883721,
+      "recall@8": 0.9302325581395349,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 97
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 2.0,
+      "ingredient": 2.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6686046511627907,
+      "recall@4": 0.9098837209302325,
+      "recall@8": 0.9447674418604651,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 107
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 2.0,
+      "ingredient": 4.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6744186046511628,
+      "recall@4": 0.9156976744186046,
+      "recall@8": 0.9505813953488372,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 108
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 2.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6744186046511628,
+      "recall@4": 0.9215116279069767,
+      "recall@8": 0.9505813953488372,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 110
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 4.0,
+      "ingredient": 0.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.6947674418604651,
+      "recall@4": 0.9040697674418605,
+      "recall@8": 0.9505813953488372,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 105
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 4.0,
+      "ingredient": 2.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7093023255813954,
+      "recall@4": 0.936046511627907,
+      "recall@8": 0.9651162790697675,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 116
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 4.0,
+      "ingredient": 4.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7151162790697675,
+      "recall@4": 0.9418604651162791,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 117
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 4.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7151162790697675,
+      "recall@4": 0.9476744186046512,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 119
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 0.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7005813953488372,
+      "recall@4": 0.9040697674418605,
+      "recall@8": 0.9447674418604651,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 105
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 2.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7151162790697675,
+      "recall@4": 0.936046511627907,
+      "recall@8": 0.9651162790697675,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 116
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 4
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 4.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7209302325581395,
+      "recall@4": 0.9447674418604651,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 118
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7209302325581395,
+      "recall@4": 0.9505813953488372,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 25,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 120
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 1.0,
+      "recall@1": 0.7441860465116279,
+      "recall@4": 0.9505813953488372,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 16,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 120
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 0.0,
+      "absentNamedItem": 3.0,
+      "recall@1": 0.7587209302325582,
+      "recall@4": 0.9505813953488372,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 10,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 120
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 4.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7587209302325582,
+      "recall@4": 0.9534883720930233,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 11,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 121
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 4.0,
+      "absentNamedItem": 1.0,
+      "recall@1": 0.7616279069767442,
+      "recall@4": 0.9534883720930233,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 8,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 121
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 4.0,
+      "absentNamedItem": 3.0,
+      "recall@1": 0.7732558139534884,
+      "recall@4": 0.9534883720930233,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 2,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 121
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 8.0,
+      "absentNamedItem": 0.0,
+      "recall@1": 0.7674418604651163,
+      "recall@4": 0.9534883720930233,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 6,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 121
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 8.0,
+      "absentNamedItem": 1.0,
+      "recall@1": 0.7703488372093024,
+      "recall@4": 0.9534883720930233,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 4,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 121
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    },
+    {
+      "named": 6.0,
+      "ingredient": 6.0,
+      "unresolvedCraft": 8.0,
+      "absentNamedItem": 3.0,
+      "recall@1": 0.7732558139534884,
+      "recall@4": 0.9534883720930233,
+      "recall@8": 0.9709302325581395,
+      "termination": {
+        "continuationRows": 250,
+        "prematureDoneAt1": 2,
+        "doneRows": 88,
+        "correctDoneAt1": 62
+      },
+      "bySkill": {
+        "recipes": {
+          "samples": 128,
+          "hit4": 121
+        },
+        "craft": {
+          "samples": 122,
+          "hit4": 116
+        },
+        "DONE": {
+          "samples": 88,
+          "hit4": 86
+        },
+        "BLOCKED": {
+          "samples": 6,
+          "hit4": 5
+        }
+      }
+    }
+  ]
+}
